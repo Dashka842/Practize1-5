@@ -20,8 +20,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             Practize15Theme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Name(
-                        name = "Daria",
+                    Hello(
+                        name = "World",
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -32,17 +32,32 @@ class MainActivity : ComponentActivity() {
 
 
 @Composable
-fun Name(name: String?, modifier: Modifier = Modifier) {
+fun Hello(name: String?, modifier: Modifier = Modifier) {
     Text(
         text = if (name != null) "Hello $name!" else "Имя не задано",
         modifier = modifier
     )
 }
 
-@Preview(showBackground = true)
+@Preview(
+    name = "portrait",
+    device = "spec:orientation=portrait,width=411dp,height=891dp",
+    showBackground = true,
+    showSystemUi = true)
+@Preview(
+    name = "landscape",
+    device = "spec:orientation=landscape,width=411dp,height=891dp",
+    showBackground = true,
+    showSystemUi = true)
+@Preview(
+    name = "round",
+    device = "spec:width=200dp,height=200dp,dpi=320,isRound=true",
+    showBackground = true,
+    backgroundColor = 0xFFFFEB3B,
+    showSystemUi = true)
 @Composable
-fun GreetingPreview() {
+fun HelloPreview() {
     Practize15Theme {
-        Name("Android")
+        Hello("World")
     }
 }
