@@ -21,7 +21,7 @@ class MainActivity : ComponentActivity() {
             Practize15Theme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Name(
-                        name = null,
+                        name = "Daria",
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
